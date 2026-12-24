@@ -60,7 +60,7 @@ export class App {
   static PARTNER = {
     name: "Nijama",
     url: "https://nijama.tnjobs.site",
-    does: "Tells people in India whether a job offer sent by WhatsApp or SMS looks genuine.",
+    does: "Tells people in India whether a job offer sent by chat or SMS looks genuine.",
   };
 
   /**
