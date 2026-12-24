@@ -1,0 +1,9 @@
+.claude
+.git
+tests
+tools
+README.md
+.env*
+.vercel
+.DS_Store
+.gitignore

@@ -1,0 +1,82 @@
+{
+  "brand": "Before You Pay",
+  "networks": [
+    {
+      "name": "before_you_pay",
+      "front_man": "fee_guide",
+      "hocon": "./before_you_pay.network.json",
+      "description": "Tell me where you are going to work and what the agency asked for, and I will check it against the law.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I am from India and going to Saudi Arabia as a hotel cleaner. They want 120,000 rupees. Is that legal?",
+        "Who pays the recruitment cost in Saudi Arabia?",
+        "Write the questions for my agency in Hindi.",
+        "I am from Nepal. Which limit applies for Malaysia?",
+        "Is this agency licensed?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://nijama.tnjobs.site"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions and one partner, Nijama, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "before_you_pay",
+    "front_man": "fee_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d2f86"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "before_you_pay",
+        "front_man": "fee_guide",
+        "aliases": [
+          "before_you_pay",
+          "fee_guide"
+        ],
+        "url": "before_you_pay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_fee_check",
+      "look_up_rule",
+      "calculate_limit",
+      "check_fee",
+      "write_note"
+    ]
+  }
+}

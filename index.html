@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Pay: legal limits on fees for jobs abroad</title>
+<meta name="description" content="Check what a recruitment agency may legally charge you for a job abroad, with the exact words of the law and a link to the official page.">
+<meta name="theme-color" content="#dfe5ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script>
+<script type="module" src="js/start.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#fee-form">Skip to the fee check</a>
+<header class="top">
+  <p class="name">Before You Pay</p>
+  <nav aria-label="Page">
+    <a href="#rules">All rules</a>
+    <a href="#assistant">Ask</a>
+    <a href="#build">Use the data</a>
+  </nav>
+</header>
+
+<main>
+  <section class="check" aria-labelledby="title">
+    <div class="ask">
+      <h1 id="title">What can an agency legally charge you for a job abroad?</h1>
+      <p class="lead">Many countries limit this fee. Some ban it. Check before you hand over any money.</p>
+
+      <form id="fee-form" novalidate>
+        <div class="pair">
+          <p class="field"><label for="from">I am leaving</label><select id="from" name="from"></select></p>
+          <p class="field"><label for="to">To work in</label><select id="to" name="to"></select></p>
+        </div>
+        <p class="field"><label for="job">My job</label><select id="job" name="job"></select></p>
+        <p class="field"><label for="asked">They ask me to pay</label>
+          <span class="amount"><span id="asked-currency" class="currency"></span><input id="asked" name="asked" inputmode="decimal" autocomplete="off"></span></p>
+        <div id="pay-fields" class="pair" hidden>
+          <p class="field"><label for="monthlyPay">My monthly pay will be</label>
+            <span class="amount"><span id="pay-currency" class="currency"></span><input id="monthlyPay" name="monthlyPay" inputmode="decimal" autocomplete="off" aria-describedby="pay-help"></span></p>
+          <p id="contract-field" class="field"><label for="contractYears">My contract is for</label><select id="contractYears" name="contractYears"></select></p>
+          <p id="pay-help" class="help">For this job the law sets the limit as a share of your pay. Write the pay in your home currency.</p>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit">Check this fee</button>
+      </form>
+    </div>
+
+    <div class="book" id="slip" data-verdict="" aria-live="polite">
+      <article class="sheet white" aria-labelledby="slip-verdict">
+        <p class="sheet-head"><span>Fee check</span><span id="slip-tag" class="tag"></span></p>
+        <h2 id="slip-verdict"></h2>
+        <dl class="lines">
+          <div><dt>From</dt><dd id="slip-from"></dd></div>
+          <div><dt>To</dt><dd id="slip-to"></dd></div>
+          <div><dt>Job</dt><dd id="slip-job"></dd></div>
+          <div><dt>They ask</dt><dd id="slip-asked"></dd></div>
+          <div class="limit"><dt id="slip-limit-label">The law allows</dt><dd id="slip-limit"></dd></div>
+          <div class="over"><dt>Over by</dt><dd id="slip-over"></dd></div>
+        </dl>
+        <p id="slip-basis"></p>
+        <p id="slip-employer"></p>
+        <div class="sources">
+          <figure>
+            <blockquote id="home-quote"></blockquote>
+            <p id="home-translation" class="translation"></p>
+            <figcaption><span id="home-law"></span> <a id="home-link" href="#rules"></a> <span id="home-checked" class="checked"></span> <span id="home-unofficial" class="unofficial"></span></figcaption>
+          </figure>
+          <figure>
+            <blockquote id="destination-quote"></blockquote>
+            <p id="destination-translation" class="translation"></p>
+            <figcaption><span id="destination-law"></span> <a id="destination-link" href="#rules"></a> <span id="destination-checked" class="checked"></span> <span id="destination-unofficial" class="unofficial"></span></figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="sheet pink" aria-labelledby="note-title">
+        <h2 id="note-title">Ask the agency this</h2>
+        <p id="note-text" class="note" lang="en"></p>
+        <p class="actions"><button type="button" id="copy-note" class="plain">Copy the questions</button><button type="button" id="print-slip" class="plain">Print this check</button></p>
+        <p id="note-status" class="help" role="status"></p>
+      </article>
+      <article class="sheet yellow" aria-labelledby="contacts-title">
+        <h2 id="contacts-title">Check them, or report them</h2>
+        <ul id="contacts"></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask in your own language</h2>
+    <p>Tell the assistant where you are going and what they asked for. It fills in the check above, explains the rule, and writes the questions in your language. If you are in India and got the job by WhatsApp or SMS, it can ask <a href="https://nijama.tnjobs.site">Nijama</a>, another site, whether the message looks fake.</p>
+    <p class="assistant-note">Your messages and this page's data go to the AI provider you choose below. Leave out names, phone numbers and passport numbers. The check above works without the assistant.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the check above.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section id="rules" class="rules" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">Every rule we use</h2>
+    <p>Each line links to its source. Lines marked “not a government page” come from somewhere else, such as a newspaper or a private translation. Where we found no rule we can quote, the check gives no limit.</p>
+    <h3>The country you leave</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Rules in the country you leave">
+      <table>
+        <thead><tr><th scope="col">Country</th><th scope="col">Rule</th><th scope="col">What it says</th><th scope="col">Source and date checked</th></tr></thead>
+        <tbody id="home-rules"></tbody>
+      </table>
+    </div>
+    <h3>The country you will work in</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Rules in the country you will work in">
+      <table>
+        <thead><tr><th scope="col">Country</th><th scope="col">Rule</th><th scope="col">What it says</th><th scope="col">Source and date checked</th></tr></thead>
+        <tbody id="destination-rules"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="build" class="build" aria-labelledby="build-heading">
+    <h2 id="build-heading">Use the data on your own site</h2>
+    <p>The rules are one JSON file, free to copy: <a href="data/rules.json">data/rules.json</a>. Other agent sites can call this one at <code>https://check-before-you-pay.vercel.app/before_you_pay</code>. It shares two look-ups with every site: <code>look_up_rule</code> and <code>calculate_limit</code>. The code is open on <a href="https://github.com/learningbangladesh/before-you-pay">GitHub</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>This page is not legal advice. Laws change, so open the source before you rely on a figure. Made by PretendMind LLC. Write to <a href="mailto:hello@pretendmind.com">hello@pretendmind.com</a> about a mistake or a new rule.</p>
+</footer>
+</body>
+</html>
