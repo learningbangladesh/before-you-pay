@@ -1,5 +1,9 @@
 // Checks a note the assistant wrote before it reaches the page: every number in it must
-// be one the fee check used. A model can translate the questions, but not change a figure.
+// be one the fee check used, and it must hold no link and no address. A model can translate
+// the questions, but not change a figure or send the worker somewhere.
+
+// Links and addresses. The questions hold none, so one in a note came from somewhere else.
+const LINK = /:\/\/|\bwww\.|\S@\S|\b[A-Za-z0-9-]{2,}\.(?:com|org|net|info|site|xyz|top|online|link|shop|app|io|ly|me|in|co|gov)\b/;
 
 /**
  * Compares the numbers in a note with the numbers of a fee check.
@@ -46,13 +50,16 @@ export class NoteCheck {
   }
 
   /**
-   * Refuse a note with a number the fee check did not use.
+   * Refuse a note with a link, an address or a number the fee check did not use.
    *
    * :param text: The note.
    * :param result: The fee check on the page.
    * :return: {ok: true}, or {ok: false, reason}.
    */
   static check(text, result) {
+    if (LINK.test(text)) {
+      return { ok: false, reason: "The note has a link or an address. Translate only the questions from the check." };
+    }
     const allowed = new Set([result.asked, result.limit, result.overBy, result.monthlyPay]);
     for (const number of NoteCheck.numbers(text)) {
       if (!allowed.has(number)) {

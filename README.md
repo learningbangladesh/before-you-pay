@@ -27,6 +27,16 @@ The assistant can also ask [Nijama](https://nijama.tnjobs.site), another agentic
 
 The visitor's messages, and the page data the assistant reads, go to the AI provider the visitor picks. The form works without the assistant and sends nothing.
 
+## If someone tries to trick the assistant
+
+A job message can carry hidden orders, and so can another site's reply. The page is built so that a tricked model can do little:
+
+- The model never sets a limit. Plain code in `js/fee-rules.js` does, from `data/rules.json`.
+- There are five actions: three read, one fills in the form, one writes the questions. None can pay, send, book or open another page.
+- Every note goes through `js/note-check.js` first. It refuses any figure that is not in the check, any link and any address. It cannot tell whether a translation is good, so the page asks the visitor to read it before sending it.
+- On the receipt and the sheets, text from the model is plain text, never HTML.
+- This site is static files. It has no server that could receive a visitor's AI key.
+
 ## Call it from your own site
 
 The network URL is `https://check-before-you-pay.vercel.app/before_you_pay`. Two look-ups are open to every site through the bridge:
@@ -44,7 +54,7 @@ You can also copy `data/rules.json`. It holds every rule with its source and the
 | --- | --- |
 | `index.html`, `styles.css`, `js/page.js` | the page |
 | `js/fee-rules.js` | the check |
-| `js/note-check.js` | the figure check on translated questions |
+| `js/note-check.js` | the check on translated questions: no new figure, no link, no address |
 | `data/rules.json` | the rules, their sources and dates |
 | `tools/build_data.mjs` | turns `data/rules.json` into `js/rules-data.js` |
 | `site-actions.js`, `js/shared-reads.js` | the actions the assistant calls |

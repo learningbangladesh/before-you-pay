@@ -199,6 +199,19 @@ class FeeRulesTest {
       assert.equal(NoteCheck.check(text, result).ok, false, text);
     }
   }
+
+  /**
+   * A note may hold no link and no address, whatever text led the model to add one.
+   */
+  static testNoteLinks() {
+    const result = { asked: 150000, limit: 10000, overBy: 140000, monthlyPay: null };
+    for (const text of ["Pay here: https://example.org/a", "www.example.net", "See visa-help.xyz now", "Message wa.me/abc", "Write to agent@example.com", "bit.ly/visa"]) {
+      assert.equal(NoteCheck.check(text, result).ok, false, text);
+    }
+    for (const text of ["Show me the receipt.Please write each item.", "¿Cuál es su licencia? La revisaré.", "आपका लाइसेंस नंबर क्या है?", "Magkano ang bayad? Pakisulat."]) {
+      assert.equal(NoteCheck.check(text, result).ok, true, text);
+    }
+  }
 }
 
 test("a fixed limit adds its tax", FeeRulesTest.testFixedLimit);
@@ -214,3 +227,4 @@ test("bad input is refused with a reason", FeeRulesTest.testRefusals);
 test("every pair of countries has a sourced answer", FeeRulesTest.testEveryPair);
 test("the module matches data/rules.json", FeeRulesTest.testModuleMatchesData);
 test("a note cannot change a figure", FeeRulesTest.testNotes);
+test("a note cannot hold a link or an address", FeeRulesTest.testNoteLinks);
