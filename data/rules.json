@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-24",
+  "version": "2026-12-30",
   "example": {
     "from": "IN",
     "to": "SA",
@@ -47,7 +47,7 @@
     "PH": {
       "name": "Philippines",
       "kind": "cap",
-      "summary": "An agency may charge at most one month of basic salary, and only after you sign the contract. Domestic workers and ship crew pay no placement fee.",
+      "summary": "An agency may charge at most one month of basic salary, and only after you sign the contract. Domestic workers and ship crew pay no placement fee. The department issued newer rules in 2023. We could not open them, so ask whether anything changed.",
       "law": "2016 POEA Rules for land-based workers, section 51",
       "quote": "A placement fee may be charged against the Overseas Filipino Worker equivalent to one (1) month basic salary specified in the POEA approved contract, except for the following: a. Domestic workers; and b. Workers to be deployed to countries where the prevailing system, either by law, policy or practice do not allow, directly or indirectly, the charging and collection of recruitment/placement fee.",
       "source": "https://dmw.gov.ph/archives/poea/agency/files/Licensing_2016_POEA%20Rules_Landbased.htm",
@@ -145,7 +145,7 @@
             "type": "fixed",
             "amount": 10000
           },
-          "words": "Rs 10,000, as newspapers reported it in April and December 2026. The government has said it may change this policy."
+          "words": "Rs 10,000, as newspapers reported it in 2026. In December 2026 the cabinet approved a bill that would change who pays. It is not law yet."
         }
       ],
       "licenceCheck": {
@@ -161,13 +161,13 @@
     "BD": {
       "name": "Bangladesh",
       "kind": "cap",
-      "summary": "For Malaysia the government fixed the whole cost of going at Tk 154,000 in November 2026, as a newspaper reported. We found no current figure for other countries.",
+      "summary": "For Malaysia, newspapers report two figures from November 2026: Tk 154,000 for the whole cost, and up to Tk 300,000 through a private agency. We found no current figure for other countries.",
       "law": "Government announcement, 12 November 2026",
       "quote": "The government has fixed the migration cost at Tk1.54 lakh per worker for Malaysia.",
       "source": "https://www.tbsnews.net/bangladesh/govt-fixes-malaysia-migration-cost-tk154-lakh-1600751",
       "sourceName": "The Business Standard, a newspaper",
       "official": false,
-      "checked": "24 December 2026",
+      "checked": "30 December 2026",
       "currency": "BDT",
       "words": "We found no current figure for this destination. The 2013 migration law lets the government fix one, so ask the agency for the notice.",
       "cases": [
@@ -183,10 +183,15 @@
             "MY"
           ],
           "cap": {
-            "type": "fixed",
-            "amount": 154000
+            "type": "ask"
           },
-          "words": "Tk 154,000 is the whole cost of going to Malaysia, not only the agency's fee."
+          "words": "The government announced Tk 154,000 as the whole cost of going to Malaysia. Two days later a newspaper reported the minister saying private agencies should not charge more than Tk 300,000. More than Tk 300,000 is over both. Ask BMET which one holds for you before you pay.",
+          "cited": {
+            "law": "The minister's statement, reported 14 November 2026",
+            "quote": "private recruiting agencies should not charge more than 3 lakh taka to send workers to Malaysia",
+            "source": "https://www.dailywaadaa.com/bangladesh/2026/11/14/if-government-can-send-workers-for-tk-154-lakh-why-cant-private-agencies-minister-asks",
+            "sourceName": "Daily Waadaa, a newspaper"
+          }
         }
       ],
       "licenceCheck": {
@@ -351,7 +356,7 @@
           "cap": {
             "type": "ask"
           },
-          "words": "The ministry sets lower limits for some jobs. An unofficial translation of its 2021 list shows no fee for domestic work in Malaysia and West Asia. Ask the Department of Overseas Labour before you pay."
+          "words": "The ministry sets lower limits for some jobs, and it replaced its list in 2026. We have not read the new list. Ask the Department of Overseas Labour before you pay."
         },
         {
           "destinations": [
@@ -445,15 +450,18 @@
     "OM": {
       "name": "Oman",
       "kind": "no_worker_fee",
-      "summary": "The labour law bars taking money from a worker in return for a job. We could not confirm that it covers domestic workers.",
-      "law": "Labour Law, Royal Decree 53/2023, article 31",
-      "quote": "It is also prohibited to charge any amounts to the workers whose recruitment is permitted in return for employing him.",
-      "source": "https://decree.om/2023/rd20230053/",
-      "sourceName": "Decree, a private translation",
+      "summary": "From 1 January 2027 a recruitment office may not take any money from a worker it recruits, domestic workers included. The labour law already bars taking money from a worker in return for a job.",
+      "law": "Ministerial Decision 390/2026, article 23(12) of its regulation, from 1 January 2027. Also Labour Law, Royal Decree 53/2023, article 31",
+      "quote": "عدم تقاضي أي مبالغ أو رسوم مالية من العمالة المستقدمة مقابل استقدامها أو تشغيلها.",
+      "quoteLanguage": "ar",
+      "translation": "Not to take any money or fees from recruited workers in return for recruiting or employing them.",
+      "source": "https://qanoon.om/p/2026/mol20260390/",
+      "sourceName": "Qanoon.om, a private legal site",
       "official": false,
-      "checked": "24 December 2026",
+      "checked": "30 December 2026",
       "covers": [
-        "general"
+        "general",
+        "domestic"
       ],
       "complaint": {
         "name": "Ministry of Labour",
@@ -613,8 +621,7 @@
       ],
       "complaint": {
         "name": "Fair Work Agency",
-        "url": "https://www.gov.uk/employment-agencies-and-businesses",
-        "phone": "0345 161 6000"
+        "url": "https://www.gov.uk/government/publications/pay-and-work-rights-complaints"
       }
     }
   }

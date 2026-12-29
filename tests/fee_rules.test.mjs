@@ -136,7 +136,7 @@ class FeeRulesTest {
       [{ from: "PH", to: "HK", job: "domestic", asked: 1 }, "no_fee_allowed", 0, 1],
       [{ from: "PH", to: "SG", job: "general", asked: 60000, monthlyPay: 50000 }, "over", 50000, 10000],
       [{ from: "PH", to: "AE", job: "general", asked: 60000 }, "ask_office", null, null],
-      [{ from: "BD", to: "MY", job: "general", asked: 400000 }, "over", 154000, 246000],
+      [{ from: "BD", to: "MY", job: "general", asked: 400000 }, "ask_office", null, null],
       [{ from: "LK", to: "KW", job: "domestic", asked: 5000 }, "per_job", null, null],
       [{ from: "VN", to: "HK", job: "general", asked: 70, monthlyPay: 30, contractYears: 2 }, "over", 60, 10],
       [{ from: "VN", to: "JP", job: "general", asked: 70 }, "ask_office", null, null],
